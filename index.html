@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProcessFlow | OS Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fas fa-microchip"></i>
+            <h2>ProcessFlow</h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="index.html" class="nav-link active">
+            <i class="fas fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="process.html" class="nav-link">
+            <i class="fas fa-list-check"></i>
+            Process Management
+        </a>
+
+        <a href="diagram.html" class="nav-link">
+            <i class="fas fa-diagram-project"></i>
+            State Diagram
+        </a>
+
+        <a href="history.html" class="nav-link">
+            <i class="fas fa-clock-rotate-left"></i>
+            Activity History
+        </a>
+
+        <div class="sidebar-bottom">
+            <i class="fas fa-circle-check"></i>
+            OS Process Simulator
+            <span>Version 1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <p class="welcome-small">OPERATING SYSTEM PROJECT</p>
+                <h1>Dashboard Overview</h1>
+                <p class="subtitle">
+                    Monitor and visualize process state transitions.
+                </p>
+            </div>
+
+            <div class="live-status">
+                <span class="live-dot"></span>
+                System Active
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">INTERACTIVE OS SIMULATOR</span>
+
+                <h2>Welcome to ProcessFlow!</h2>
+
+                <p>
+                    Explore how processes move through different states
+                    in an Operating System. Create processes, perform
+                    transitions and understand CPU process management.
+                </p>
+
+                <a href="process.html" class="banner-button">
+                    Manage Processes
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="banner-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Process Statistics</h2>
+                    <p>Current process information</p>
+                </div>
+            </div>
+
+
+            <div class="showcase-grid">
+
+                <div class="showcase-card total-card">
+                    <div class="showcase-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+
+                    <p>Total Processes</p>
+                    <h2 id="totalCount">0</h2>
+                    <span>All created processes</span>
+                </div>
+
+
+                <div class="showcase-card ready-card">
+                    <div class="showcase-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+
+                    <p>Ready Processes</p>
+                    <h2 id="readyCount">0</h2>
+                    <span>Waiting for CPU</span>
+                </div>
+
+
+                <div class="showcase-card running-card">
+                    <div class="showcase-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+
+                    <p>Running Processes</p>
+                    <h2 id="runningCount">0</h2>
+                    <span>Currently executing</span>
+                </div>
+
+
+                <div class="showcase-card waiting-card">
+                    <div class="showcase-icon">
+                        <i class="fas fa-pause"></i>
+                    </div>
+
+                    <p>Waiting Processes</p>
+                    <h2 id="waitingCount">0</h2>
+                    <span>Waiting for I/O</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROCESS DISTRIBUTION -->
+        <section class="distribution-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Process State Distribution</h2>
+                    <p>See how processes are distributed across states.</p>
+                </div>
+            </div>
+
+
+            <div class="distribution-card">
+
+                <div class="distribution-row">
+                    <div class="distribution-info">
+                        <span class="distribution-dot new-dot"></span>
+                        New
+                        <strong id="newDistribution">0</strong>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill new-fill" id="newBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="distribution-row">
+                    <div class="distribution-info">
+                        <span class="distribution-dot ready-dot"></span>
+                        Ready
+                        <strong id="readyDistribution">0</strong>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill ready-fill" id="readyBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="distribution-row">
+                    <div class="distribution-info">
+                        <span class="distribution-dot running-dot"></span>
+                        Running
+                        <strong id="runningDistribution">0</strong>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill running-fill" id="runningBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="distribution-row">
+                    <div class="distribution-info">
+                        <span class="distribution-dot waiting-dot"></span>
+                        Waiting
+                        <strong id="waitingDistribution">0</strong>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill waiting-fill" id="waitingBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="distribution-row">
+                    <div class="distribution-info">
+                        <span class="distribution-dot terminated-dot"></span>
+                        Terminated
+                        <strong id="terminatedDistribution">0</strong>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill terminated-fill" id="terminatedBar"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Explore the simulator</p>
+                </div>
+            </div>
+
+
+            <div class="quick-grid">
+
+                <a href="process.html" class="quick-card">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Create Process</h3>
+                    <p>Create and manage new processes.</p>
+                </a>
+
+
+                <a href="diagram.html" class="quick-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Explore Diagram</h3>
+                    <p>Understand process state transitions.</p>
+                </a>
+
+
+                <a href="history.html" class="quick-card">
+                    <i class="fas fa-history"></i>
+                    <h3>View History</h3>
+                    <p>Track all process activities.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            ProcessFlow © 2026 | Interactive Operating System Simulator
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

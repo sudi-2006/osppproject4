@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProcessFlow | State Diagram</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fas fa-microchip"></i>
+            <h2>ProcessFlow</h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="index.html" class="nav-link">
+            <i class="fas fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="process.html" class="nav-link">
+            <i class="fas fa-list-check"></i>
+            Process Management
+        </a>
+
+        <a href="diagram.html" class="nav-link active">
+            <i class="fas fa-diagram-project"></i>
+            State Diagram
+        </a>
+
+        <a href="history.html" class="nav-link">
+            <i class="fas fa-clock-rotate-left"></i>
+            Activity History
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content diagram-page">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="welcome-small">OPERATING SYSTEM VISUALIZATION</p>
+
+                <h1>Process State Diagram</h1>
+
+                <p class="subtitle">
+                    Watch processes move between different states.
+                </p>
+            </div>
+
+            <div class="live-status">
+                <span class="live-dot"></span>
+                Live Simulation
+            </div>
+
+        </header>
+
+
+        <!-- INTRODUCTION -->
+        <section class="diagram-intro">
+
+            <h2>How does a process work?</h2>
+
+            <p>
+                Every process passes through different states during
+                its lifetime. Explore the diagram below to understand
+                how the Operating System manages processes.
+            </p>
+
+        </section>
+
+
+        <!-- STATE DIAGRAM -->
+        <section class="state-diagram-container">
+
+            <div class="diagram-heading">
+                <h2>Process Lifecycle</h2>
+                <span>LIVE STATE VISUALIZATION</span>
+            </div>
+
+
+            <!-- NEW -->
+            <div class="diagram-row">
+
+                <div class="state-card new" id="New">
+
+                    <div class="state-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+
+                    <h3>NEW</h3>
+
+                    <p>Process is created</p>
+
+                    <div class="state-count">
+                        <span id="NewCount">0</span> Processes
+                    </div>
+
+                    <div class="state-processes"></div>
+
+                </div>
+
+                <div class="flow-arrow">
+                    <span>ADMIT</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+
+                <!-- READY -->
+                <div class="state-card ready" id="Ready">
+
+                    <div class="state-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+
+                    <h3>READY</h3>
+
+                    <p>Waiting for CPU</p>
+
+                    <div class="state-count">
+                        <span id="ReadyCount">0</span> Processes
+                    </div>
+
+                    <div class="state-processes"></div>
+
+                </div>
+
+                <div class="flow-arrow">
+                    <span>DISPATCH</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+
+                <!-- RUNNING -->
+                <div class="state-card running" id="Running">
+
+                    <div class="state-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+
+                    <h3>RUNNING</h3>
+
+                    <p>Executing on CPU</p>
+
+                    <div class="state-count">
+                        <span id="RunningCount">0</span> Processes
+                    </div>
+
+                    <div class="state-processes"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECOND ROW -->
+            <div class="diagram-bottom">
+
+                <div class="transition-label">
+                    <i class="fas fa-arrow-down"></i>
+                    I/O REQUEST
+                </div>
+
+                <div class="transition-label">
+                    <i class="fas fa-arrow-down"></i>
+                    EXIT
+                </div>
+
+            </div>
+
+
+            <div class="diagram-row bottom-row">
+
+                <!-- WAITING -->
+                <div class="state-card waiting" id="Waiting">
+
+                    <div class="state-icon">
+                        <i class="fas fa-pause-circle"></i>
+                    </div>
+
+                    <h3>WAITING</h3>
+
+                    <p>Waiting for I/O</p>
+
+                    <div class="state-count">
+                        <span id="WaitingCount">0</span> Processes
+                    </div>
+
+                    <div class="state-processes"></div>
+
+                </div>
+
+
+                <div class="flow-arrow return-arrow">
+                    <span>I/O COMPLETE</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+
+                <!-- READY AGAIN EXPLANATION -->
+                <div class="return-info">
+
+                    <i class="fas fa-rotate-left"></i>
+
+                    <h3>Back to Ready</h3>
+
+                    <p>
+                        After I/O completion, the process returns
+                        to the Ready state.
+                    </p>
+
+                </div>
+
+
+                <div class="flow-arrow">
+                    <span>PREEMPTION</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+
+                <!-- TERMINATED -->
+                <div class="state-card terminated" id="Terminated">
+
+                    <div class="state-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                    <h3>TERMINATED</h3>
+
+                    <p>Process completed</p>
+
+                    <div class="state-count">
+                        <span id="TerminatedCount">0</span> Processes
+                    </div>
+
+                    <div class="state-processes"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEGEND -->
+        <section class="diagram-legend">
+
+            <h2>Understanding the states</h2>
+
+            <div class="legend-grid">
+
+                <div>
+                    <span class="legend-dot new-dot"></span>
+                    <strong>New:</strong> Newly created process.
+                </div>
+
+                <div>
+                    <span class="legend-dot ready-dot"></span>
+                    <strong>Ready:</strong> Waiting for CPU allocation.
+                </div>
+
+                <div>
+                    <span class="legend-dot running-dot"></span>
+                    <strong>Running:</strong> Currently executing.
+                </div>
+
+                <div>
+                    <span class="legend-dot waiting-dot"></span>
+                    <strong>Waiting:</strong> Waiting for an I/O operation.
+                </div>
+
+                <div>
+                    <span class="legend-dot terminated-dot"></span>
+                    <strong>Terminated:</strong> Execution completed.
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

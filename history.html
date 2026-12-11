@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProcessFlow | Activity History</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><i class="fas fa-microchip"></i><h2>ProcessFlow</h2></div>
+        <p class="menu-title">MAIN MENU</p>
+        <a href="index.html" class="nav-link"><i class="fas fa-house"></i>Dashboard</a>
+        <a href="process.html" class="nav-link"><i class="fas fa-list-check"></i>Process Management</a>
+        <a href="diagram.html" class="nav-link"><i class="fas fa-diagram-project"></i>State Diagram</a>
+        <a href="history.html" class="nav-link active"><i class="fas fa-clock-rotate-left"></i>Activity History</a>
+        <div class="sidebar-bottom"><i class="fas fa-circle-check"></i> OS Process Simulator <span>Version 1.0</span></div>
+    </aside>
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-small">PROCESS ACTIVITY LOG</p>
+                <h1>Activity History</h1>
+                <p class="subtitle">Track all process creation and state transitions.</p>
+            </div>
+            <div class="live-status"><span class="live-dot"></span> Live Activity</div>
+        </header>
+        <section class="history-card">
+            <div class="section-heading">
+                <div><h2>Recent Activities</h2><p>Your latest simulator events appear here.</p></div>
+                <button id="clearHistory" class="danger-button" type="button"><i class="fas fa-trash"></i> Clear History</button>
+            </div>
+            <ul id="history" class="history-list">
+                <li>No activities yet. Create a process to get started!</li>
+            </ul>
+        </section>
+        <footer class="dashboard-footer">ProcessFlow © 2026 | Interactive Operating System Simulator</footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
